@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task Manager</title>
+    <title>Task Manager Extended</title>
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
 </head>
@@ -11,6 +11,22 @@
 
     <h1>Task Manager</h1>
     <p>Student ID: <span id="student-id">72661</span></p>
+
+    <h2>Categories</h2>
+
+    <div class="panel">
+        <ul id="category-list"></ul>
+
+        <form id="category-form" class="inline-form">
+            <input
+                type="text"
+                id="category-name"
+                placeholder="New category name"
+                required
+            >
+            <button type="submit" id="category-submit">Add Category</button>
+        </form>
+    </div>
 
     <h2>Add or Edit Task</h2>
 
@@ -28,6 +44,10 @@
             placeholder="Task description"
         >
 
+        <select id="task-category" required>
+            <option value="">Select category</option>
+        </select>
+
         <button type="submit" id="task-submit">
             Save Task
         </button>
@@ -35,14 +55,32 @@
 
     <h2>My Tasks</h2>
 
+    <div class="panel filters">
+        <label>
+            Category
+            <select id="filter-category">
+                <option value="">All categories</option>
+            </select>
+        </label>
+
+        <label>
+            Status
+            <select id="filter-status">
+                <option value="">All</option>
+                <option value="false">Incomplete</option>
+                <option value="true">Completed</option>
+            </select>
+        </label>
+    </div>
+
     <p id="status-message"></p>
 
     <div id="task-list"></div>
 
     <hr>
 
-    <a href="contribution.html" id="contribution-link">
-        Team Contribution
+    <a href="statistics.html" id="statistics-link" class="page-link">
+        Statistics
     </a>
 
 </body>

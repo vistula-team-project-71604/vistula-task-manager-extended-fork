@@ -75,7 +75,8 @@ h2 {
     gap: 14px;
 }
 
-input {
+input,
+select {
     width: 100%;
     background: var(--background);
     border: 1px solid var(--border);
@@ -92,7 +93,8 @@ input::placeholder {
     color: #72798a;
 }
 
-input:focus {
+input:focus,
+select:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(139, 124, 246, 0.12);
 }
@@ -216,7 +218,7 @@ hr {
     margin-bottom: 25px;
 }
 
-#contribution-link {
+#statistics-link, .page-link {
     display: block;
     color: var(--accent);
     text-decoration: none;
@@ -225,11 +227,116 @@ hr {
     margin-top: 20px;
 }
 
-#contribution-link:hover {
+#statistics-link:hover, .page-link:hover {
     color: var(--accent-hover);
 }
 
+/* ---------- Extended version ---------- */
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+}
+
+.inline-form {
+    display: flex;
+    gap: 10px;
+}
+
+#category-submit,
+#refresh-statistics {
+    background: var(--accent);
+    color: white;
+    border: none;
+    white-space: nowrap;
+}
+
+#category-submit:hover,
+#refresh-statistics:hover {
+    background: var(--accent-hover);
+}
+
+#category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#category-list li,
+.task-category {
+    display: inline-block;
+    background: rgba(139, 124, 246, 0.12);
+    color: var(--accent-hover);
+    border: 1px solid rgba(139, 124, 246, 0.25);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.task-category {
+    margin: 0 0 10px;
+}
+
+.task-status.done {
+    background: rgba(74, 222, 160, 0.1);
+    color: var(--success);
+    border-color: rgba(74, 222, 160, 0.2);
+}
+
+.filters {
+    display: flex;
+    gap: 16px;
+}
+
+.filters label {
+    flex: 1;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+select {
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+td {
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--border);
+}
+
+td:last-child {
+    text-align: right;
+    font-weight: 600;
+    color: var(--accent-hover);
+}
+
+#statistics-status {
+    color: var(--muted);
+    font-size: 13px;
+}
+
 @media (max-width: 600px) {
+    .filters,
+    .inline-form {
+        flex-direction: column;
+    }
+
     body {
         padding: 30px 16px;
     }
